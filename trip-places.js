@@ -1,9 +1,9 @@
 // Google Maps place/Plus Code checked 2026-11-19. Area markers are representative points.
 // Hotel identity, address and coordinates are maintained only here.
 window.TRIP_HOTEL = {
-  name: '東急博多卓越', japaneseName: '博多エクセルホテル東急', status: '暫定／未訂',
-  address: '〒810-0801 福岡県福岡市博多区中洲4-6-7', phone: '092-262-0109',
-  plusCode: 'HCV4+33', googleQuery: '博多エクセルホテル東急'
+  name: '福岡蒙特利酒店', japaneseName: 'ホテルモントレ福岡', status: '已確認',
+  address: '〒810-0004 福岡県福岡市中央区渡辺通3丁目4番13号', phone: '092-734-7111',
+  lat: 33.58475, lng: 130.40353, googleQuery: 'ホテルモントレ福岡 渡辺通3丁目4番13号'
 };
 // All short Plus Codes share the Fukuoka 8Q5G prefix. Cell centre precision ~14 m.
 function tripDecodePlus(shortCode) {
@@ -22,7 +22,7 @@ window.TRIP_PLACES = {
   // Marui official access coordinate master, checked 2026-11-23: building representative pin, shop on 1F.
   imonne: {name:'Imonne／いもんね 博多店（博多マルイ1F）',type:'餐廳',lat:33.588845,lng:130.419218,googleQuery:'いもんね 博多店 博多マルイ'},
   sushiemon: {name:'すしえもん BRANCH博多パピヨンガーデン店',type:'餐廳',lat:33.6022331,lng:130.420795,googleQuery:'すしえもん BRANCH博多パピヨンガーデン店'},
-  hotel: { ...place(window.TRIP_HOTEL.name + '（暫定）', '酒店', window.TRIP_HOTEL.plusCode, window.TRIP_HOTEL.googleQuery) },
+  hotel: { name: window.TRIP_HOTEL.name, type: '酒店', lat: window.TRIP_HOTEL.lat, lng: window.TRIP_HOTEL.lng, googleQuery: window.TRIP_HOTEL.googleQuery },
   airport: { name: '福岡機場國際航廈', type: '交通', lat: 33.584404, lng: 130.4438232, googleQuery: 'Fukuoka Airport International Terminal 739 Aoki' },
   sweets: { name: '國內線 SWEETS HALL', type: '景點', lat: 33.5975372, lng: 130.4476183, googleQuery: '福岡空港 SWEETS HALL' },
   kushida: place('櫛田神社', '景點', 'HCV6+55'),
