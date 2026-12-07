@@ -1,8 +1,8 @@
 (() => {
   const panel=document.getElementById('tripMap'),status=document.getElementById('mapStatus'),heading=document.getElementById('mapHeading'),list=document.getElementById('mapStops'),strip=document.getElementById('mapStopStrip'),transport=document.getElementById('mapTransport'),context=document.getElementById('mapContext');
   const colors=['#a44832','#426b59','#2c668e','#825c91','#8b5e19','#555f69'];
-  const labels=['入住／運河城／早晚餐','白金／大濠／teamLab／天神','相島＋酒店休息／住吉晚餐','八女＋平尾晚餐','太宰府＋博多甜點／千代晚餐','酒店→國際線（國內線只轉車）'],shortLabels=['博多／中洲','福岡市內','相島','八女','太宰府','機場'];
-  const focusIds=[['hotel','canal','nakasu'],['shirogane','ohori','teamlab','tenjin'],['ainoshima'],['fukushima','katsukiya','yame'],['loop','tenmangu'],['sweets','airport']];
+  const labels=['入住／運河城／早晚餐','白金／大濠／teamLab／天神','二見ヶ浦＋酒店休息／住吉晚餐','八女＋平尾晚餐','太宰府＋博多甜點／千代晚餐','酒店→國際線（國內線只轉車）'],shortLabels=['博多／中洲','福岡市內','二見ヶ浦','八女','太宰府','機場'];
+  const focusIds=[['hotel','canal','nakasu'],['shirogane','ohori','teamlab','tenjin'],['futami'],['fukushima','katsukiya','yame'],['loop','tenmangu'],['sweets','airport']];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let selected=1,map,layer,loading=false,rendering=false,numbered=[],markers=[],summaryMarkers=[],focusedStop=null,overviewAnchors=[];
   const stops=()=>window.tripMapStops(),core=day=>stops().filter(s=>s.day===day&&focusIds[day-1].includes(s.id));
@@ -47,9 +47,9 @@
   function drawMap(fit=true){
     if(fit)focusedStop=null;if(!map)return;rendering=true;layer.clearLayers();markers=[];summaryMarkers=[];overviewAnchors=[];map.invalidateSize({pan:false});
     if(selected==='all'){
-      const representativeIds=['nakasu','ohori','ainoshima','fukushima','tenmangu','airport'];
+      const representativeIds=['nakasu','ohori','futami','fukushima','tenmangu','airport'];
       const centers=representativeIds.map((id,i)=>({day:i+1,id,point:L.latLng(window.TRIP_PLACES[id].lat,window.TRIP_PLACES[id].lng)}));if(fit)map.fitBounds(L.latLngBounds(centers.map(s=>s.point)),{padding:[58,65],maxZoom:12,animate:false});const boxes=[];
-      const names=['中洲','市內','相島','八女','太宰府','機場'],preferred=[[0,38],[-64,0],[8,-34],[0,34],[48,30],[64,-2]];
+      const names=['中洲','市內','二見ヶ浦','八女','太宰府','機場'],preferred=[[0,38],[-64,0],[8,-34],[0,34],[48,30],[64,-2]];
       // Nearby candidate positions follow each real point; there is no screen-wide grid.
       const ordered=[3,4,2,6,1,5].map(day=>centers.find(c=>c.day===day));
       for(const {day,id,point} of ordered){
