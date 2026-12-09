@@ -1,5 +1,5 @@
-const CACHE='fukuoka-monterey-20261207-v1';
-const FILES=['./','./index.html','./styles.css?v=review20261123v2','./script.js?v=monterey20261207','./trip-places.js?v=monterey20261207','./trip-map.js?v=monterey20261207','./trip-transport.js?v=monterey20261207','./manifest.webmanifest','./icon.svg','./assets/fukuoka-hero.webp','./assets/ohori-fukuoka-castle.webp','./assets/itoshima.webp','./assets/mojiko-sarakura.webp','./assets/dazaifu.webp','./assets/yame-old-town.webp','./assets/ainoshima-cats-harbor.webp'];
+const CACHE='fukuoka-itoshimatour-20261209-v1';
+const FILES=['./','./index.html','./styles.css?v=review20261123v2','./script.js?v=itoshimatour20261209','./trip-places.js?v=itoshimatour20261209','./trip-map.js?v=itoshimatour20261209','./trip-transport.js?v=itoshimatour20261209','./manifest.webmanifest','./icon.svg','./assets/fukuoka-hero.webp','./assets/ohori-fukuoka-castle.webp','./assets/itoshima.webp','./assets/mojiko-sarakura.webp','./assets/dazaifu.webp','./assets/yame-old-town.webp','./assets/ainoshima-cats-harbor.webp'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('fukuoka-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
